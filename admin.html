@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Tursh Mood</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a href="index.html" class="brand"><img src="assets/logo.png" alt="Tursh Mood logo"> TURSH MOOD · ADMIN</a>
+  <nav><a href="index.html">Sayta Qayıt</a></nav>
+</header>
+
+<div id="admin-gate" class="admin-gate">
+  <h2>Admin Girişi</h2>
+  <p style="color:var(--cream-dim); font-size:0.9rem;">Davam etmək üçün şifrəni daxil edin.</p>
+  <input type="password" id="admin-password-input" placeholder="Şifrə">
+  <button class="btn btn-primary" id="admin-login-btn" style="width:100%; justify-content:center;">Daxil Ol</button>
+  <p id="login-error" class="msg-err" style="margin-top:12px;"></p>
+</div>
+
+<div id="admin-dashboard" class="admin-wrap" style="display:none;">
+
+  <div class="admin-section">
+    <h2>Restoran Məlumatları</h2>
+    <div class="admin-form-grid">
+      <div><label>Ad</label><input id="ri-name"></div>
+      <div><label>Telefon</label><input id="ri-phone"></div>
+      <div style="grid-column:1/-1;"><label>Slogan</label><input id="ri-slogan"></div>
+      <div><label>Ünvan</label><input id="ri-address"></div>
+      <div><label>İş saatları</label><input id="ri-hours"></div>
+      <div style="grid-column:1/-1;"><label>Google Maps Linki</label><input id="ri-maps"></div>
+    </div>
+    <div style="margin-top:16px; display:flex; align-items:center; gap:14px;">
+      <button class="btn btn-primary" id="save-info-btn">Yadda Saxla</button>
+      <span id="info-msg"></span>
+    </div>
+  </div>
+
+  <div class="admin-section">
+    <h2>Şifrəni Dəyişdir</h2>
+    <div class="admin-form-grid">
+      <div><label>Köhnə Şifrə</label><input type="password" id="old-pw"></div>
+      <div><label>Yeni Şifrə</label><input type="password" id="new-pw"></div>
+    </div>
+    <div style="margin-top:16px; display:flex; align-items:center; gap:14px;">
+      <button class="btn btn-ghost" id="change-pw-btn">Şifrəni Yenilə</button>
+      <span id="pw-msg"></span>
+    </div>
+  </div>
+
+  <div class="admin-section">
+    <h2>Yeni Yemək Əlavə Et</h2>
+    <div class="admin-form-grid">
+      <div><label>Ad</label><input id="new-name"></div>
+      <div><label>Kateqoriya</label><select id="new-category"></select></div>
+      <div style="grid-column:1/-1;"><label>Təsvir</label><textarea id="new-desc" rows="2"></textarea></div>
+      <div><label>Qiymət (₼)</label><input id="new-price" type="number" step="0.01"></div>
+      <div><label>Şəkil URL (opsional)</label><input id="new-image"></div>
+      <div><label>Acılıq</label>
+        <select id="new-spice"><option value="mild">Yüngül</option><option value="medium">Orta</option><option value="hot">Acılı</option></select>
+      </div>
+      <div><label>&nbsp;</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--cream-dim);"><input type="checkbox" id="new-signature"> İmza yemək</label>
+      </div>
+      <div style="grid-column:1/-1;"><label>Qidalanma Növü</label>
+        <div class="checkbox-row" id="new-diet">
+          <label><input type="checkbox" value="vegetarian"> Vegetarian</label>
+          <label><input type="checkbox" value="vegan"> Vegan</label>
+          <label><input type="checkbox" value="pescatarian"> Pescatarian</label>
+        </div>
+      </div>
+      <div style="grid-column:1/-1;"><label>Allergenlər</label>
+        <div class="checkbox-row" id="new-allergens">
+          <label><input type="checkbox" value="nuts"> Qoz-fındıq</label>
+          <label><input type="checkbox" value="dairy"> Süd</label>
+          <label><input type="checkbox" value="gluten"> Qlüten</label>
+          <label><input type="checkbox" value="seafood"> Dəniz</label>
+          <label><input type="checkbox" value="eggs"> Yumurta</label>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px; display:flex; align-items:center; gap:14px;">
+      <button class="btn btn-primary" id="add-item-btn">Əlavə Et</button>
+      <span id="add-msg"></span>
+    </div>
+  </div>
+
+  <div class="admin-section">
+    <h2>Menyu Elementləri</h2>
+    <p style="color:var(--cream-dim); font-size:0.85rem;">Sahələri dəyişib "Saxla" düyməsinə basın.</p>
+    <div id="items-list">Yüklənir...</div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

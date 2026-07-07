@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menyu — Tursh Mood</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a href="index.html" class="brand"><img src="assets/logo.png" alt="Tursh Mood logo"> TURSH MOOD</a>
+  <nav>
+    <a href="index.html">Ana Səhifə</a>
+    <a href="menu.html" class="active">Menyu</a>
+    <a href="#" id="open-smart-choice-nav">Smart Choice</a>
+    <a href="index.html#location">Ünvan</a>
+  </nav>
+</header>
+
+<div class="menu-header">
+  <span class="eyebrow-label">Menyumuz</span>
+  <h1>Xüsusi Dadlar</h1>
+</div>
+
+<div class="container">
+  <div class="smart-cta-bar" id="smart-choice">
+    <div class="txt">
+      <strong>Nə sifariş edəcəyinizi bilmirsiniz?</strong>
+      <span>Bir neçə sualı cavablayın, sizə ən uyğun yeməkləri tapaq.</span>
+    </div>
+    <button class="btn btn-primary" id="open-smart-choice">Smart Choice-u Başlat</button>
+  </div>
+
+  <div class="category-tabs" id="category-tabs">
+    <button data-cat="all" class="active">Hamısı</button>
+  </div>
+</div>
+
+<div class="menu-grid" id="menu-grid">
+  <p style="grid-column:1/-1; text-align:center; color:var(--cream-dim);">Menyu yüklənir...</p>
+</div>
+
+<footer>
+  <div class="container">
+    <p style="margin-bottom:6px;">© 2026 Tursh Mood — Restaurant &amp; Coffeeshop</p>
+    <p style="margin:0;"><a href="index.html">Ana Səhifə</a> · <a href="index.html#location">Ünvan</a></p>
+  </div>
+</footer>
+
+<!-- Smart Choice Modal -->
+<div class="sc-overlay" id="sc-overlay" style="display:none;">
+  <div class="sc-modal" id="sc-modal">
+    <button class="sc-close" id="sc-close" aria-label="Bağla">✕</button>
+    <div id="sc-content"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/smart-choice.js"></script>
+</body>
+</html>

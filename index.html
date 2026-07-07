@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tursh Mood — Restaurant & Coffeeshop</title>
+<meta name="description" content="Tursh Mood — Ailənizlə keyfiyyətli istirahətin ünvanı. Xüsusi dadlar, fərqli atmosfer.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .hero{ --hero-img: url('https://images.unsplash.com/photo-1701722952679-beffce26d77a?auto=format&fit=crop&w=1800&q=80'); }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <a href="index.html" class="brand"><img src="assets/logo.png" alt="Tursh Mood logo"> TURSH MOOD</a>
+  <nav>
+    <a href="index.html" class="active">Ana Səhifə</a>
+    <a href="menu.html">Menyu</a>
+    <a href="menu.html#smart-choice">Smart Choice</a>
+    <a href="#location">Ünvan</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="assets/logo.png" alt="Tursh Mood" class="logo-mark">
+  <span class="eyebrow">Restaurant &amp; Coffeeshop · Since 2022</span>
+  <h1>Tursh Mood</h1>
+  <p class="slogan">Ailənizlə keyfiyyətli istirahətin ünvanı 🫶🏻<br>Xüsusi dadlar, fərqli atmosfer.</p>
+  <div class="cta-row">
+    <a href="menu.html" class="btn btn-primary">Menyuya Bax</a>
+    <a href="https://maps.app.goo.gl/iCakYDs3yCSr1okn8" target="_blank" rel="noopener" class="btn btn-ghost">Yerimizi Tap</a>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="twig-divider">
+      <svg viewBox="0 0 120 18" xmlns="http://www.w3.org/2000/svg">
+        <path class="stem" d="M0 9 C 30 2, 90 16, 120 9"/>
+        <circle class="berry" cx="20" cy="6" r="3"/>
+        <circle class="berry" cx="28" cy="10" r="2.2"/>
+        <ellipse class="leaf" cx="95" cy="7" rx="6" ry="2.4" transform="rotate(-20 95 7)"/>
+        <ellipse class="leaf" cx="103" cy="11" rx="6" ry="2.4" transform="rotate(15 103 11)"/>
+      </svg>
+    </div>
+
+    <div class="about-grid">
+      <img src="https://images.unsplash.com/photo-1526234362653-3b75a0c07438?auto=format&fit=crop&w=900&q=80" alt="Tursh Mood atmosphere">
+      <div>
+        <span class="eyebrow-label">Atmosfer</span>
+        <h2>Ailəniz üçün isti bir künc</h2>
+        <p>Tursh Mood-da hər detal rahatlıq üçün düşünülüb — yumşaq işıqlandırma, isti rənglər və qonaqpərvər xidmət. İstər ailənizlə nahar, istərsə dostlarınızla kofe fasiləsi üçün gəlin, burada özünüzü evinizdə hiss edəcəksiniz.</p>
+        <a href="menu.html" class="btn btn-ghost">Menyu ilə tanış olun</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="smart-promo">
+      <span class="eyebrow-label">Yeni Xüsusiyyət</span>
+      <h2>Sizin üçün ən uyğun yeməyi tapaq</h2>
+      <p>Zövqünüzü, allergiyalarınızı və istəklərinizi bizə deyin — Smart Choice sistemi menyumuzdan sizə ən uyğun seçimləri təklif etsin.</p>
+      <a href="menu.html#smart-choice" class="btn btn-primary">Smart Choice-u Sınayın</a>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="section-inner">
+    <span class="eyebrow-label">Bizi Tapın</span>
+    <h2 style="margin-bottom:28px;">Ünvan &amp; İş Saatları</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="label">Ünvan</span>
+        <span class="value">Xırdalan, Qalubiyyə küçəsi</span>
+        <div style="margin-top:16px;"><a href="https://maps.app.goo.gl/iCakYDs3yCSr1okn8" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:10px 20px;">Xəritədə Bax</a></div>
+      </div>
+      <div class="info-card">
+        <span class="label">İş Saatları</span>
+        <span class="value">Hər gün: 09:00 – 00:00</span>
+      </div>
+      <div class="info-card">
+        <span class="label">Əlaqə</span>
+        <span class="value" id="phone-value">Tezliklə əlavə olunacaq</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="margin-bottom:6px;">© 2026 Tursh Mood — Restaurant &amp; Coffeeshop</p>
+    <p style="margin:0;"><a href="menu.html">Menyu</a> · <a href="https://maps.app.goo.gl/iCakYDs3yCSr1okn8" target="_blank" rel="noopener">Ünvan</a></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script>
+  // Pull latest restaurant info (phone etc.) so homepage always matches admin edits
+  (async () => {
+    const { data } = await sb.from('restaurant_info').select('*').eq('id', 1).single();
+    if (data && data.phone) {
+      document.getElementById('phone-value').textContent = data.phone;
+    }
+  })();
+</script>
+</body>
+</html>
