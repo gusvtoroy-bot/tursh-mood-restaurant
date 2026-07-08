@@ -5,7 +5,7 @@ const DIET_LABELS = { vegetarian: 'Vegetarian', vegan: 'Vegan', pescatarian: 'Pe
 const ALLERGEN_LABELS = { nuts: 'Qoz-fındıq', dairy: 'Süd məhsulu', gluten: 'Qlüten', seafood: 'Dəniz məhsulu', eggs: 'Yumurta' };
 const SPICE_LABELS = { mild: 'Yüngül', medium: 'Orta acı', hot: 'Acılı' };
 
-function dishCardHTML(item) {
+function dishCardHTML(item, index) {
   const img = item.image_url
     ? `<img class="dish-img" src="${item.image_url}" alt="${item.name}">`
     : `<div class="dish-img fallback">TM</div>`;
@@ -16,8 +16,10 @@ function dishCardHTML(item) {
   else if (item.spice_level === 'medium') tags.push(`<span class="tag spice-medium">${SPICE_LABELS.medium}</span>`);
   (item.diet_type || []).forEach(d => tags.push(`<span class="tag">${DIET_LABELS[d] || d}</span>`));
 
+  const delay = Math.min(index, 8) * 0.06;
+
   return `
-    <div class="dish-card" data-cat="${item.category_slug}">
+    <div class="dish-card" data-cat="${item.category_slug}" style="animation-delay:${delay}s;">
       ${img}
       <div class="dish-body">
         <div class="dish-top">
@@ -39,7 +41,7 @@ function renderGrid() {
     grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--cream-dim);">Bu kateqoriyada hələ yemək yoxdur.</p>`;
     return;
   }
-  grid.innerHTML = items.map(dishCardHTML).join('');
+  grid.innerHTML = items.map((item, i) => dishCardHTML(item, i)).join('');
 }
 
 function renderTabs() {
@@ -78,6 +80,7 @@ async function loadMenu() {
   renderGrid();
   // let smart-choice.js know data is ready
   document.dispatchEvent(new CustomEvent('menu-data-ready'));
+  if (window.rescanReveal) window.rescanReveal();
 }
 
 loadMenu();

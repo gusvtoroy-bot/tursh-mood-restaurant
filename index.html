@@ -48,7 +48,7 @@
       </svg>
     </div>
 
-    <div class="about-grid">
+    <div class="about-grid reveal-stagger">
       <img src="https://images.unsplash.com/photo-1526234362653-3b75a0c07438?auto=format&fit=crop&w=900&q=80" alt="Tursh Mood atmosphere">
       <div>
         <span class="eyebrow-label">Atmosfer</span>
@@ -61,7 +61,7 @@
 </section>
 
 <section>
-  <div class="section-inner">
+  <div class="section-inner reveal">
     <div class="smart-promo">
       <span class="eyebrow-label">Yeni Xüsusiyyət</span>
       <h2>Sizin üçün ən uyğun yeməyi tapaq</h2>
@@ -72,10 +72,10 @@
 </section>
 
 <section id="location">
-  <div class="section-inner">
+  <div class="section-inner reveal">
     <span class="eyebrow-label">Bizi Tapın</span>
     <h2 style="margin-bottom:28px;">Ünvan &amp; İş Saatları</h2>
-    <div class="info-grid">
+    <div class="info-grid reveal-stagger">
       <div class="info-card">
         <span class="label">Ünvan</span>
         <span class="value">Xırdalan, Qalubiyyə küçəsi</span>
@@ -102,6 +102,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
+<script src="js/animations.js"></script>
 <script>
   // Pull latest restaurant info (phone etc.) so homepage always matches admin edits
   (async () => {
