@@ -88,9 +88,8 @@ function renderAllergyStep() {
   `;
   const opts = document.querySelectorAll('#sc-allergy-opts .sc-option');
   opts.forEach(opt => {
-    opt.addEventListener('click', (e) => {
-      const cb = opt.querySelector('input');
-      if (e.target.tagName !== 'INPUT') cb.checked = !cb.checked;
+    const cb = opt.querySelector('input');
+    cb.addEventListener('change', () => {
       const id = opt.dataset.id;
       if (id === 'none' && cb.checked) {
         opts.forEach(o => { if (o.dataset.id !== 'none') { o.querySelector('input').checked = false; o.classList.remove('selected'); } });
@@ -128,12 +127,14 @@ function renderSpiceStep() {
   `;
   const opts = document.querySelectorAll('#sc-spice-opts .sc-option');
   const nextBtn = document.getElementById('sc-next');
-  opts.forEach(opt => opt.addEventListener('click', () => {
-    opts.forEach(o => o.classList.remove('selected'));
-    opt.classList.add('selected');
-    opt.querySelector('input').checked = true;
-    nextBtn.disabled = false;
-  }));
+  opts.forEach(opt => {
+    const input = opt.querySelector('input');
+    input.addEventListener('change', () => {
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      nextBtn.disabled = false;
+    });
+  });
   document.getElementById('sc-back').addEventListener('click', () => { SC.step--; renderStep(); });
   nextBtn.addEventListener('click', () => {
     SC.answers.spice = document.querySelector('#sc-spice-opts input:checked').value;
@@ -159,11 +160,13 @@ function renderDietStep() {
     </div>
   `;
   const opts = document.querySelectorAll('#sc-diet-opts .sc-option');
-  opts.forEach(opt => opt.addEventListener('click', () => {
-    opts.forEach(o => o.classList.remove('selected'));
-    opt.classList.add('selected');
-    opt.querySelector('input').checked = true;
-  }));
+  opts.forEach(opt => {
+    const input = opt.querySelector('input');
+    input.addEventListener('change', () => {
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
   document.getElementById('sc-back').addEventListener('click', () => { SC.step--; renderStep(); });
   document.getElementById('sc-next').addEventListener('click', () => {
     SC.answers.diet = document.querySelector('#sc-diet-opts input:checked').value;
@@ -189,11 +192,13 @@ function renderCategoryStep() {
     </div>
   `;
   const opts = document.querySelectorAll('#sc-cat-opts .sc-option');
-  opts.forEach(opt => opt.addEventListener('click', () => {
-    opts.forEach(o => o.classList.remove('selected'));
-    opt.classList.add('selected');
-    opt.querySelector('input').checked = true;
-  }));
+  opts.forEach(opt => {
+    const input = opt.querySelector('input');
+    input.addEventListener('change', () => {
+      opts.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
   document.getElementById('sc-back').addEventListener('click', () => { SC.step--; renderStep(); });
   document.getElementById('sc-finish').addEventListener('click', () => {
     SC.answers.category = document.querySelector('#sc-cat-opts input:checked').value;

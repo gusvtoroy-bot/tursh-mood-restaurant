@@ -203,6 +203,7 @@ footer a{ color: var(--orange); }
   display:flex; align-items:center; gap:12px;
   padding: 14px 16px; border-radius:12px; border:1px solid var(--line); background: var(--charcoal);
   transition: all 0.15s;
+  cursor: pointer;
 }
 .sc-option:hover{ border-color: var(--orange-deep); }
 .sc-option.selected{ border-color: var(--orange); background: rgba(226,118,47,0.08); }
