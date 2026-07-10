@@ -109,6 +109,69 @@ button{ font-family: var(--font-body); cursor:pointer; }
 .hero .slogan{ max-width: 560px; font-size: 1.05rem; color: var(--cream-dim); margin-bottom: 40px; }
 .hero .cta-row{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
 
+.scroll-cue{
+  position: relative; z-index:2; margin-top: 44px;
+  color: var(--cream-dim); opacity: 0.7;
+  animation: bounceCue 2.2s ease-in-out infinite;
+}
+@keyframes bounceCue{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(8px); } }
+
+/* ---- Trust bar ---- */
+.trust-bar{
+  max-width: 1120px; margin: 0 auto; padding: 34px 24px;
+  display:grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.trust-item{ text-align:center; }
+.trust-item strong{ display:block; font-family: var(--font-display); font-size: 1.6rem; color: var(--orange); }
+.trust-item span{ font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream-dim); }
+@media (max-width: 640px){ .trust-bar{ grid-template-columns: repeat(2,1fr); gap: 24px; padding: 28px 20px; } }
+
+/* ---- Feature (why us) grid ---- */
+.feature-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.feature-card{
+  background: var(--charcoal-soft); border:1px solid var(--line); border-radius:16px;
+  padding: 32px 26px; text-align:center; transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.feature-card:hover{ transform: translateY(-4px); border-color: var(--orange-deep); }
+.feature-icon{ font-size: 2rem; margin-bottom: 14px; }
+.feature-card h3{ font-size: 1.1rem; margin-bottom: 8px; }
+.feature-card p{ font-size: 0.88rem; margin: 0; }
+@media (max-width: 780px){ .feature-grid{ grid-template-columns: 1fr; } }
+
+/* ---- Gallery ---- */
+.gallery-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.gallery-grid img{
+  width:100%; height: 220px; object-fit:cover; border-radius: 12px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: saturate(0.92);
+}
+.gallery-grid img:hover{ transform: scale(1.03); filter: saturate(1.1); }
+@media (max-width: 860px){ .gallery-grid{ grid-template-columns: repeat(2,1fr); } .gallery-grid img{ height:170px; } }
+
+/* ---- Testimonials ---- */
+.testimonial-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.testimonial-card{
+  background: var(--charcoal-soft); border:1px solid var(--line); border-radius:16px; padding: 26px;
+}
+.testimonial-card .stars{ color: var(--orange); letter-spacing: 3px; margin-bottom: 12px; font-size: 0.9rem; }
+.testimonial-card p{ font-size: 0.9rem; font-style: italic; margin-bottom: 14px; }
+.testimonial-card .name{ font-size: 0.8rem; color: var(--cream); font-weight:500; }
+@media (max-width: 860px){ .testimonial-grid{ grid-template-columns: 1fr; } }
+
+/* ---- Floating WhatsApp button ---- */
+.wa-float{
+  position: fixed; bottom: 22px; right: 22px; z-index: 60;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; color: #0b1a0f;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease;
+}
+.wa-float:hover{ transform: scale(1.08); }
+.wa-float svg{ width: 28px; height: 28px; }
+@media (max-width: 640px){ .wa-float{ width:50px; height:50px; bottom:16px; right:16px; } .wa-float svg{ width:24px; height:24px; } }
+
 /* ---- Sections ---- */
 section{ padding: 20px 0; }
 .section-inner{ max-width: 1120px; margin:0 auto; padding: 40px 24px; }
