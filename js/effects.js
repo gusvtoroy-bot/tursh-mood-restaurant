@@ -33,44 +33,9 @@
     });
   }
 
-  // ---- Sliding pill indicator behind active category tab ----
-  function initTabIndicator() {
-    const tabs = document.getElementById('category-tabs');
-    if (!tabs) return;
-
-    function ensureIndicator() {
-      let ind = tabs.querySelector('.tab-indicator');
-      if (!ind) {
-        ind = document.createElement('div');
-        ind.className = 'tab-indicator';
-        tabs.prepend(ind);
-      }
-      return ind;
-    }
-
-    function sync() {
-      const indicator = ensureIndicator();
-      const active = tabs.querySelector('button.active');
-      if (!active) { indicator.style.opacity = '0'; return; }
-      indicator.style.opacity = '1';
-      indicator.style.left = active.offsetLeft + 'px';
-      indicator.style.width = active.offsetWidth + 'px';
-    }
-
-    tabs.addEventListener('click', (e) => {
-      if (e.target.tagName === 'BUTTON') requestAnimationFrame(sync);
-    });
-    window.addEventListener('resize', sync);
-
-    // expose so menu.js can re-sync after re-rendering tabs
-    window.syncTabIndicator = sync;
-    setTimeout(sync, 50);
-  }
-
   function init() {
     initHeroParallax();
     initMagneticButtons();
-    initTabIndicator();
   }
 
   if (document.readyState === 'loading') {

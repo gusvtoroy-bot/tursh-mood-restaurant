@@ -56,11 +56,8 @@ function renderTabs() {
       btn.classList.add('active');
       window.MenuState.activeCat = btn.dataset.cat;
       renderGrid();
-      if (window.syncTabIndicator) window.syncTabIndicator();
     });
   });
-
-  if (window.syncTabIndicator) requestAnimationFrame(window.syncTabIndicator);
 }
 
 async function loadMenu() {

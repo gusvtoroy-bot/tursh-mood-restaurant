@@ -355,6 +355,22 @@ footer a{ color: var(--orange); }
   }
   .smart-cta-bar .btn{ width: 100%; justify-content: center; }
 
+  .category-tabs{
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 16px 6px;
+    margin: 0 -16px 32px;
+    mask-image: linear-gradient(to right, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+  }
+  .category-tabs::-webkit-scrollbar{ display: none; }
+  .category-tabs button{
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
   .menu-grid{
     grid-template-columns: 1fr;
     padding: 0 16px 60px;
@@ -543,16 +559,3 @@ body::after{
 }
 .btn-primary:hover::before{ opacity: 1; }
 .btn-primary span, .btn-primary{ position: relative; z-index:1; }
-
-/* ================= SLIDING TAB INDICATOR ================= */
-.category-tabs{ position: relative; }
-.tab-indicator{
-  position:absolute; top:0; height:100%;
-  background: var(--orange);
-  border-radius: 999px;
-  z-index:0;
-  opacity: 0;
-  transition: left 0.35s cubic-bezier(0.22,1,0.36,1), width 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.2s ease;
-}
-.category-tabs button{ position:relative; z-index:1; transition: color 0.25s ease; }
-.category-tabs button.active{ color: var(--charcoal); font-weight:600; }
