@@ -21,7 +21,6 @@ function dishCardHTML(item, index) {
   return `
     <div class="dish-card" data-cat="${item.category_slug}" style="animation-delay:${delay}s;">
       ${img}
-      <div class="glare"></div>
       <div class="dish-body">
         <div class="dish-top">
           <h3>${item.name}</h3>
