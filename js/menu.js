@@ -21,6 +21,7 @@ function dishCardHTML(item, index) {
   return `
     <div class="dish-card" data-cat="${item.category_slug}" style="animation-delay:${delay}s;">
       ${img}
+      <div class="glare"></div>
       <div class="dish-body">
         <div class="dish-top">
           <h3>${item.name}</h3>
@@ -56,8 +57,11 @@ function renderTabs() {
       btn.classList.add('active');
       window.MenuState.activeCat = btn.dataset.cat;
       renderGrid();
+      if (window.syncTabIndicator) window.syncTabIndicator();
     });
   });
+
+  if (window.syncTabIndicator) requestAnimationFrame(window.syncTabIndicator);
 }
 
 async function loadMenu() {

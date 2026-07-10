@@ -9,9 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<style>
-  .hero{ --hero-img: url('https://images.unsplash.com/photo-1701722952679-beffce26d77a?auto=format&fit=crop&w=1800&q=80'); }
-</style>
 </head>
 <body>
 
@@ -26,6 +23,12 @@
 </header>
 
 <section class="hero">
+  <div class="hero-bg" id="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1701722952679-beffce26d77a?auto=format&fit=crop&w=1800&q=80')"></div>
+  <div class="hero-orbs">
+    <span class="glow-orb orb-a"></span>
+    <span class="glow-orb orb-b"></span>
+    <span class="glow-orb orb-c"></span>
+  </div>
   <img src="assets/logo.png" alt="Tursh Mood" class="logo-mark">
   <span class="eyebrow">Restaurant &amp; Coffeeshop · Since 2022</span>
   <h1>Tursh Mood</h1>
@@ -61,7 +64,9 @@
 </section>
 
 <section>
-  <div class="section-inner reveal">
+  <div class="section-inner reveal ambient-wrap">
+    <span class="glow-orb orb-sm-a"></span>
+    <span class="glow-orb orb-sm-b"></span>
     <div class="smart-promo">
       <span class="eyebrow-label">Yeni Xüsusiyyət</span>
       <h2>Sizin üçün ən uyğun yeməyi tapaq</h2>
@@ -72,7 +77,9 @@
 </section>
 
 <section id="location">
-  <div class="section-inner reveal">
+  <div class="section-inner reveal ambient-wrap">
+    <span class="glow-orb orb-sm-a"></span>
+    <span class="glow-orb orb-sm-b"></span>
     <span class="eyebrow-label">Bizi Tapın</span>
     <h2 style="margin-bottom:28px;">Ünvan &amp; İş Saatları</h2>
     <div class="info-grid reveal-stagger">
@@ -103,6 +110,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/effects.js"></script>
 <script>
   // Pull latest restaurant info (phone etc.) so homepage always matches admin edits
   (async () => {
